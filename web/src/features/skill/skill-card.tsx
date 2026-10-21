@@ -59,7 +59,7 @@ export function SkillCard({ skill, onClick, highlightStarred = true }: SkillCard
             </h3>
           </div>
           <div className="flex items-center gap-2">
-            <NamespaceBadge type="TEAM" name={`@${skill.namespace}`} />
+            <NamespaceBadge type="TEAM" name={`@${skill.namespace}`} namespaceSlug={skill.namespace} />
           </div>
         </div>
 
