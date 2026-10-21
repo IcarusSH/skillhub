@@ -5,7 +5,9 @@ import { Card } from '@/shared/ui/card'
 import { NamespaceBadge } from '@/shared/components/namespace-badge'
 import { getHeadlineVersion } from '@/shared/lib/skill-lifecycle'
 import { formatCompactCount } from '@/shared/lib/number-format'
-import { Bookmark } from 'lucide-react'
+import { formatLocalDateTime } from '@/shared/lib/date-time'
+import { useTranslation } from 'react-i18next'
+import { Bookmark, Clock, User } from 'lucide-react'
 
 interface SkillCardProps {
   skill: SkillSummary
@@ -17,11 +19,19 @@ interface SkillCardProps {
  * Reusable card for displaying one skill in lists such as landing, namespace, search, and stars.
  */
 export function SkillCard({ skill, onClick, highlightStarred = true }: SkillCardProps) {
+  const { t, i18n } = useTranslation()
   const { isAuthenticated } = useAuth()
   const { data: starStatus } = useStar(skill.id, highlightStarred && isAuthenticated)
   const showStarredHighlight = highlightStarred && isAuthenticated && starStatus?.starred
   const headlineVersion = getHeadlineVersion(skill)
   const isInteractive = typeof onClick === 'function'
+  // Cards show a date-only stamp; the full timestamp is available on the
+  // detail page where the exact publish time matters.
+  const updatedAtLabel = formatLocalDateTime(
+    skill.updatedAt,
+    i18n.resolvedLanguage ?? 'zh-CN',
+    { dateStyle: 'medium' },
+  )
 
   return (
     <Card
@@ -85,6 +95,19 @@ export function SkillCard({ skill, onClick, highlightStarred = true }: SkillCard
               {skill.ratingAvg.toFixed(1)}
             </span>
           )}
+        </div>
+
+        <div className="mt-2 flex items-center gap-4 text-xs text-muted-foreground">
+          {skill.ownerDisplayName && (
+            <span className="flex min-w-0 items-center gap-1" title={t('skillCard.owner')}>
+              <User className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{skill.ownerDisplayName}</span>
+            </span>
+          )}
+          <span className="flex items-center gap-1 whitespace-nowrap" title={t('skillCard.updatedAt')}>
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <time dateTime={skill.updatedAt}>{updatedAtLabel}</time>
+          </span>
         </div>
       </div>
     </Card>
