@@ -920,7 +920,6 @@
     "submitReviewSuccessTitle": "已提交审核",
     "submitReviewSuccessDescription": "版本 {{version}} 已提交审核。",
     "submitReviewErrorTitle": "提交审核失败",
-    "withdrawReviewErrorTitle": "撤销审核失败",
     "deleteVersion": "删除版本",
     "deleteVersionConfirmTitle": "确认删除版本",
     "deleteVersionConfirmDescription": "版本 {{version}} 删除后无法恢复，确定继续吗？",
@@ -1297,7 +1296,9 @@
     "starredAction": "点击取消收藏",
     "unstarTitle": "取消收藏",
     "unstarDescription": "确定要取消收藏技能“{{name}}”吗？",
-    "unstarConfirm": "取消收藏"
+    "unstarConfirm": "取消收藏",
+    "owner": "作者",
+    "updatedAt": "更新于"
   },
   "copyButton": {
     "copied": "已复制",
