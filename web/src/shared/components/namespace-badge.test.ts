@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import { createElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import * as mod from './namespace-badge'
@@ -20,7 +20,7 @@ vi.mock('@tanstack/react-router', () => ({
     to: string
     params: Record<string, string>
     onClick: (event: unknown) => void
-    children: unknown
+    children: ReactNode
     className?: string
   }) => {
     linkProps.to = to

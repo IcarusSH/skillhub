@@ -20,8 +20,12 @@ export function LegalDocument({
   title,
   summary,
   lastUpdated,
-  note,
   sections,
+  // `note` still carries real copy in terms.tsx / privacy.tsx, but the
+  // callout block below is commented out so nothing reads it. Destructure
+  // it into an unused binding to keep it part of the signature without
+  // tripping the unused checks; restore the original name with the block.
+  note: _unusedNote,
 }: LegalDocumentProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-8 animate-fade-up">

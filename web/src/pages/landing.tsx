@@ -35,7 +35,7 @@ export function LandingPage() {
   }
 
   const heroView = useInView()
-  const statsView = useInView()
+  // const statsView = useInView()
   // const featuresView = useInView()
   // const quickStartView = useInView()
   const popularView = useInView()
@@ -82,11 +82,11 @@ export function LandingPage() {
   //   },
   // ]
 
-  const stats = [
-    { value: '1000+', label: t('landing.stats.skills', { defaultValue: 'Registry items' }) },
-    { value: '50K+', label: t('landing.stats.downloads', { defaultValue: 'Downloads' }) },
-    { value: '200+', label: t('landing.stats.teams', { defaultValue: 'Teams' }) },
-  ]
+  // const stats = [
+  //   { value: '1000+', label: t('landing.stats.skills', { defaultValue: 'Registry items' }) },
+  //   { value: '50K+', label: t('landing.stats.downloads', { defaultValue: 'Downloads' }) },
+  //   { value: '200+', label: t('landing.stats.teams', { defaultValue: 'Teams' }) },
+  // ]
 
   return (
     <>
