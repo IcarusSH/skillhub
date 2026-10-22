@@ -3882,8 +3882,13 @@ export interface components {
         };
         DirectLoginRequest: {
             provider: string;
-            username: string;
-            password: string;
+            username?: string;
+            password?: string;
+            authCode?: string;
+            extraParams?: {
+                [key: string]: string;
+            };
+            localCredentialComplete?: boolean;
         };
         TokenRequest: {
             deviceCode?: string;
@@ -4096,6 +4101,7 @@ export interface components {
             publishedVersion?: components["schemas"]["SkillLifecycleVersionResponse"];
             ownerPreviewVersion?: components["schemas"]["SkillLifecycleVersionResponse"];
             resolutionMode?: string;
+            ownerDisplayName?: string;
         };
         ApiResponseBoolean: {
             /** Format: int32 */
