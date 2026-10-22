@@ -36,17 +36,21 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 @TestPropertySource(properties = {
     "spring.security.oauth2.client.registration.github.client-name=GitHub",
-    "spring.security.oauth2.client.registration.gitee.client-id=placeholder",
-    "spring.security.oauth2.client.registration.gitee.client-secret=placeholder",
-    "spring.security.oauth2.client.registration.gitee.provider=gitee",
-    "spring.security.oauth2.client.registration.gitee.authorization-grant-type=authorization_code",
-    "spring.security.oauth2.client.registration.gitee.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}",
-    "spring.security.oauth2.client.registration.gitee.scope=user_info",
-    "spring.security.oauth2.client.registration.gitee.client-name=Gitee",
-    "spring.security.oauth2.client.provider.gitee.authorization-uri=https://gitee.com/oauth/authorize",
-    "spring.security.oauth2.client.provider.gitee.token-uri=https://gitee.com/oauth/token",
-    "spring.security.oauth2.client.provider.gitee.user-info-uri=https://gitee.com/api/v5/user",
-    "spring.security.oauth2.client.provider.gitee.user-name-attribute=id"
+    // A second registration so the catalog-assembly assertions below have
+    // more than one OAuth provider to work with. This mirrors what
+    // application.yml actually registers (github + casdoor); keep the names
+    // in sync when the production provider set changes.
+    "spring.security.oauth2.client.registration.casdoor.client-id=placeholder",
+    "spring.security.oauth2.client.registration.casdoor.client-secret=placeholder",
+    "spring.security.oauth2.client.registration.casdoor.provider=casdoor",
+    "spring.security.oauth2.client.registration.casdoor.authorization-grant-type=authorization_code",
+    "spring.security.oauth2.client.registration.casdoor.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}",
+    "spring.security.oauth2.client.registration.casdoor.scope=user_info",
+    "spring.security.oauth2.client.registration.casdoor.client-name=Casdoor",
+    "spring.security.oauth2.client.provider.casdoor.authorization-uri=https://sso.example.com/login/oauth/authorize",
+    "spring.security.oauth2.client.provider.casdoor.token-uri=https://sso.example.com/api/login/oauth/access_token",
+    "spring.security.oauth2.client.provider.casdoor.user-info-uri=https://sso.example.com/api/userinfo",
+    "spring.security.oauth2.client.provider.casdoor.user-name-attribute=id"
 })
 class AuthControllerTest {
 
@@ -150,12 +154,11 @@ class AuthControllerTest {
         mockMvc.perform(get("/api/v1/auth/providers"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.code").value(0))
-            .andExpect(jsonPath("$.data.length()").value(3))
-            .andExpect(jsonPath("$.data[*].id", hasItems("github", "gitee", "gitlab")))
+            .andExpect(jsonPath("$.data.length()").value(2))
+            .andExpect(jsonPath("$.data[*].id", hasItems("github", "casdoor")))
             .andExpect(jsonPath("$.data[*].authorizationUrl", hasItems(
                 "/oauth2/authorization/github",
-                "/oauth2/authorization/gitee",
-                "/oauth2/authorization/gitlab"
+                "/oauth2/authorization/casdoor"
             )))
             .andExpect(jsonPath("$.timestamp").isNotEmpty())
             .andExpect(jsonPath("$.requestId").isNotEmpty());
@@ -168,7 +171,7 @@ class AuthControllerTest {
             .andExpect(jsonPath("$.code").value(0))
             .andExpect(jsonPath("$.data[*].authorizationUrl", hasItems(
                 "/oauth2/authorization/github?returnTo=%2Fdashboard%2Fpublish",
-                "/oauth2/authorization/gitee?returnTo=%2Fdashboard%2Fpublish"
+                "/oauth2/authorization/casdoor?returnTo=%2Fdashboard%2Fpublish"
             )));
     }
 
@@ -177,7 +180,7 @@ class AuthControllerTest {
         mockMvc.perform(get("/api/v1/auth/methods").param("returnTo", "/dashboard/publish"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.code").value(0))
-            .andExpect(jsonPath("$.data[*].id", hasItems("local-password", "oauth-github", "oauth-gitee")))
+            .andExpect(jsonPath("$.data[*].id", hasItems("local-password", "oauth-github", "oauth-casdoor")))
             .andExpect(jsonPath("$.data[?(@.id=='local-password')].methodType").value(hasItems("PASSWORD")))
             .andExpect(jsonPath("$.data[?(@.id=='oauth-github')].actionUrl")
                 .value(hasItems("/oauth2/authorization/github?returnTo=%2Fdashboard%2Fpublish")));

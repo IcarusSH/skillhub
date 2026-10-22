@@ -64,7 +64,10 @@ class CustomOidcUserServiceTest {
         assertThat(claims.subject()).isEqualTo("oidc-sub-1");
         assertThat(claims.email()).isEqualTo("user@example.com");
         assertThat(claims.emailVerified()).isTrue();
-        assertThat(claims.providerLogin()).isEqualTo("preferred-user");
+        // providerLogin prefers displayName, then name, then
+        // preferred_username — display-oriented fields win because that is
+        // what shows up in the UI. See CustomOidcUserService.firstPresent.
+        assertThat(claims.providerLogin()).isEqualTo("Display User");
         assertThat(claims.extra()).containsEntry("avatar_url", "https://idp.example/avatar.png");
 
         assertThat((Object) loadedUser.getAttribute("platformPrincipal")).isEqualTo(platformPrincipal);
@@ -73,6 +76,40 @@ class CustomOidcUserServiceTest {
         assertThat(loadedUser.getAuthorities())
                 .extracting(GrantedAuthority::getAuthority)
                 .contains("ROLE_USER", "ROLE_SUPER_ADMIN");
+    }
+
+    @Test
+    void toOAuthClaims_prefersNameOverPreferredUsernameWhenBothPresent() {
+        // Guards the priority order: Casdoor and other IdPs emit several
+        // overlapping fields, and the display-oriented ones must win over
+        // the login handle so the UI shows a human name.
+        OAuthClaims claims = CustomOidcUserService.toOAuthClaims(
+                oidcRequest(),
+                oidcUser(Map.of(
+                        IdTokenClaimNames.SUB, "subject-priority",
+                        "email", "priority@example.com",
+                        "email_verified", true,
+                        "preferred_username", "login-handle",
+                        "name", "Human Readable Name"
+                ))
+        );
+
+        assertThat(claims.providerLogin()).isEqualTo("Human Readable Name");
+    }
+
+    @Test
+    void toOAuthClaims_fallsBackToPreferredUsernameWhenNameIsMissing() {
+        OAuthClaims claims = CustomOidcUserService.toOAuthClaims(
+                oidcRequest(),
+                oidcUser(Map.of(
+                        IdTokenClaimNames.SUB, "subject-handle",
+                        "email", "handle@example.com",
+                        "email_verified", true,
+                        "preferred_username", "login-handle-only"
+                ))
+        );
+
+        assertThat(claims.providerLogin()).isEqualTo("login-handle-only");
     }
 
     @Test
