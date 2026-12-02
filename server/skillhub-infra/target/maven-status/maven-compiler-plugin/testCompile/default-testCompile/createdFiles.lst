@@ -1,0 +1,9 @@
+com/iflytek/skillhub/infra/scanner/SkillScannerLoggingTest.class
+com/iflytek/skillhub/infra/scanner/SkillScannerServiceTest.class
+com/iflytek/skillhub/infra/scanner/SkillScannerLoggingTest$ThrowingHttpClient.class
+com/iflytek/skillhub/infra/scanner/SkillScannerAdapterTest$StubSkillScannerService.class
+com/iflytek/skillhub/infra/scanner/SkillScannerAdapterTest$NoOpHttpClient.class
+com/iflytek/skillhub/infra/scanner/SkillScannerLoggingTest$StubSkillScannerService.class
+com/iflytek/skillhub/infra/scanner/SkillScannerServiceTest$FakeHttpClient.class
+com/iflytek/skillhub/infra/scanner/SkillScannerAdapterTest.class
+com/iflytek/skillhub/infra/scanner/SkillScannerLoggingTest$NoOpHttpClient.class

@@ -1,0 +1,6 @@
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/postgres/PostgresFullTextIndexServiceTest.java
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/SearchTextTokenizerTest.java
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/postgres/PostgresSearchRebuildServiceTest.java
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/postgres/PostgresFullTextQueryServiceTest.java
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/HashingSearchEmbeddingServiceTest.java
+/home/zd/code/skillhub/server/skillhub-search/src/test/java/com/iflytek/skillhub/search/event/SearchIndexEventListenerTest.java

@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "name": "skillhub.access-policy",
+      "type": "com.iflytek.skillhub.auth.policy.AccessPolicyFactory",
+      "sourceType": "com.iflytek.skillhub.auth.policy.AccessPolicyFactory"
+    },
+    {
+      "name": "skillhub.auth.password-reset",
+      "type": "com.iflytek.skillhub.auth.local.PasswordResetProperties",
+      "sourceType": "com.iflytek.skillhub.auth.local.PasswordResetProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "skillhub.auth.password-reset.code-expiry",
+      "type": "java.time.Duration",
+      "sourceType": "com.iflytek.skillhub.auth.local.PasswordResetProperties",
+      "defaultValue": "10m"
+    },
+    {
+      "name": "skillhub.auth.password-reset.email-from-address",
+      "type": "java.lang.String",
+      "sourceType": "com.iflytek.skillhub.auth.local.PasswordResetProperties",
+      "defaultValue": "noreply@skillhub.local"
+    },
+    {
+      "name": "skillhub.auth.password-reset.email-from-name",
+      "type": "java.lang.String",
+      "sourceType": "com.iflytek.skillhub.auth.local.PasswordResetProperties",
+      "defaultValue": "SkillHub"
+    }
+  ],
+  "hints": []
+}

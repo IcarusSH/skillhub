@@ -1,0 +1,8 @@
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/S3StorageService.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/ObjectMetadata.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/StorageAccessException.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/package-info.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/S3StorageProperties.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/StorageProperties.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/ObjectStorageService.java
+/home/zd/code/skillhub/server/skillhub-storage/src/main/java/com/iflytek/skillhub/storage/LocalFileStorageService.java

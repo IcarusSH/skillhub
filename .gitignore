@@ -40,7 +40,7 @@ yarn-error.log*
 .gradle/
 build/
 out/
-target/
+# target/
 *.class
 *.ear
 *.jar
@@ -57,7 +57,7 @@ target/
 .parcel-cache/
 .vite/
 coverage/
-dist/
+# dist/
 node_modules/
 *.tsbuildinfo
 package-lock.json
@@ -90,3 +90,5 @@ CLAUDE.md
 
 # Local config file
 .mcp.json
+
+yunxiao/

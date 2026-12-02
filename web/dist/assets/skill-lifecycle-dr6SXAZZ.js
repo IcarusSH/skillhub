@@ -1,0 +1,1 @@
+function n(e){return e.headlineVersion??null}function r(e){return e.publishedVersion??null}function i(e){return e.ownerPreviewVersion??null}function s(e){return e.ownerPreviewVersion?.status==="PENDING_REVIEW"}export{r as a,i as b,n as g,s as h};

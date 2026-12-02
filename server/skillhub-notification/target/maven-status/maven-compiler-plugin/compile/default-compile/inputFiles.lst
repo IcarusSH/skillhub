@@ -1,0 +1,12 @@
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/service/NotificationPreferenceService.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationRepository.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/sse/SseEmitterManager.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/service/NotificationCleanupTask.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/Notification.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/service/NotificationService.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationStatus.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationPreference.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/service/NotificationDispatcher.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationPreferenceRepository.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationCategory.java
+/home/zd/code/skillhub/server/skillhub-notification/src/main/java/com/iflytek/skillhub/notification/domain/NotificationChannel.java

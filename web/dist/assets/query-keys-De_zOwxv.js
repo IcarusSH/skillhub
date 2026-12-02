@@ -1,0 +1,1 @@
+import{av as a}from"./main-DGy2sWsj.js";function e(){return a.resolvedLanguage||a.language||"en"}function t(n,l){return["skills",n,l,e()]}function r(){return["labels","visible",e()]}function s(n,l){return["labels","skill",n,l,e()]}function u(){return["labels","admin",e()]}export{r as a,u as b,s as c,t as g};

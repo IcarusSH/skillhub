@@ -1,0 +1,1 @@
+function r(t){if(t>=1e6){const n=t/1e6;return`${o(n)}M`}if(t>=1e3){const n=t/1e3;return`${o(n)}K`}return String(t)}function o(t){const n=t>=10?t.toFixed(0):t.toFixed(1);return n.endsWith(".0")?n.slice(0,-2):n}export{r as f};

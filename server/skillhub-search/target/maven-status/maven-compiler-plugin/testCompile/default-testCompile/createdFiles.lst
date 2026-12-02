@@ -1,0 +1,6 @@
+com/iflytek/skillhub/search/postgres/PostgresSearchRebuildServiceTest.class
+com/iflytek/skillhub/search/postgres/PostgresFullTextIndexServiceTest.class
+com/iflytek/skillhub/search/event/SearchIndexEventListenerTest.class
+com/iflytek/skillhub/search/HashingSearchEmbeddingServiceTest.class
+com/iflytek/skillhub/search/postgres/PostgresFullTextQueryServiceTest.class
+com/iflytek/skillhub/search/SearchTextTokenizerTest.class

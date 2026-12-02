@@ -1,0 +1,17 @@
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/HashingSearchEmbeddingService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/package-info.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/postgres/PostgresFullTextIndexService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchResult.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchIndexService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchQueryService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchVisibilityScope.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/event/SearchIndexEventListener.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchRebuildService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/postgres/package-info.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/postgres/PostgresFullTextQueryService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchEmbeddingService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/event/package-info.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/postgres/PostgresSearchRebuildService.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchQuery.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SearchTextTokenizer.java
+/home/zd/code/skillhub/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/SkillSearchDocument.java
